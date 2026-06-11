@@ -1,0 +1,78 @@
+function rolar() {
+    document
+        .getElementById("plataforma")
+        .scrollIntoView({ behavior: "smooth" });
+}
+
+function analisar() {
+
+    let cultura = document.getElementById("cultura").value;
+    let area = document.getElementById("area").value;
+    let agua = document.getElementById("agua").value;
+    let fertilizante = document.getElementById("fertilizante").value;
+
+    let resultado = document.getElementById("resultado");
+    let texto = document.getElementById("textoResultado");
+    let nivel = document.getElementById("nivel");
+
+    resultado.style.display = "block";
+
+    if (cultura === "" || area === "") {
+
+        texto.innerHTML = `
+            <h3>⚠️ Dados incompletos</h3>
+            <p>Preencha todos os campos corretamente.</p>
+        `;
+
+        nivel.style.width = "0%";
+        return;
+    }
+
+    let sustentabilidade = 100;
+
+    if (agua === "Médio") {
+        sustentabilidade -= 20;
+    }
+
+    if (agua === "Alto") {
+        sustentabilidade -= 40;
+    }
+
+    if (fertilizante === "Misto") {
+        sustentabilidade -= 15;
+    }
+
+    if (fertilizante === "Químico") {
+        sustentabilidade -= 30;
+    }
+
+    let status = "";
+
+    if (sustentabilidade >= 80) {
+        status = "🌿 Excelente nível sustentável";
+    } else if (sustentabilidade >= 60) {
+        status = "💧 Sustentabilidade moderada";
+    } else {
+        status = "⚠️ Necessita melhorias ambientais";
+    }
+
+    texto.innerHTML = `
+        <h3>📊 Relatório Inteligente</h3>
+
+        <p><strong>Cultura:</strong> ${cultura}</p>
+        <p><strong>Área:</strong> ${area} hectares</p>
+        <p><strong>Consumo de Água:</strong> ${agua}</p>
+        <p><strong>Fertilizantes:</strong> ${fertilizante}</p>
+
+        <br>
+
+        <h3>${status}</h3>
+
+        <p>
+            Índice de Sustentabilidade:
+            <strong>${sustentabilidade}%</strong>
+        </p>
+    `;
+
+    nivel.style.width = sustentabilidade + "%";
+}
